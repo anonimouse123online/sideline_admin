@@ -1,0 +1,49 @@
+.dashboard-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.stat-card {
+  background-color: #f3f4f6;
+  border-radius: 10px;
+  padding: 2rem;
+  min-width: 180px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.stat-card p {
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+.stat-card.users {
+  border-top: 4px solid #3b82f6;
+}
+
+.stat-card.jobs {
+  border-top: 4px solid #10b981;
+}
+
+.stat-card.applicants {
+  border-top: 4px solid #f59e0b;
+}
+
+.stat-card.verifications {
+  border-top: 4px solid #ef4444;
+}
