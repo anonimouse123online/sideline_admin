@@ -1,18 +1,25 @@
 import React from "react";
+const API_URL = import.meta.env.VITE_API_URL;
 
-const ApplicantsTable = ({ applicants, updateApplicantStatus }) => {
-  // helper to update status safely
-  const handleUpdateStatus = (id, status) => {
-    const validStatuses = ["pending", "approved", "rejected"];
-    const sanitizedStatus = status.trim().toLowerCase();
+const ApplicantsTable = ({ applicants, updateApplicantStatus, refreshApplicants }) => {
+  const handleUpdateStatus = async (id, status) => {
+    console.log("Updating applicant status:", { id, status }); 
+  try {
+    const res = await fetch(`${API_URL}/api/admin/applicants/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status })
+    });
+    const data = await res.json();
+    console.log("Updating applicant status:", { id, status }); 
+    if (!res.ok) throw new Error(data.error || "Failed to update status");
+    refreshApplicants();
+  } catch (err) {
+    console.error(err);
+    alert(err.message);
+  }
+};
 
-    if (!validStatuses.includes(sanitizedStatus)) {
-      alert(`Invalid status. Must be one of: ${validStatuses.join(", ")}`);
-      return;
-    }
-
-    updateApplicantStatus(id, sanitizedStatus);
-  };
 
   return (
     <table>
@@ -35,30 +42,54 @@ const ApplicantsTable = ({ applicants, updateApplicantStatus }) => {
             <td>{a.job_id}</td>
             <td>{a.position}</td>
             <td>{a.status}</td>
-            <td>
-              <span
-                style={{
-                  display: "inline-block",
-                  width: "12px",
-                  height: "12px",
-                  borderRadius: "50%",
-                  backgroundColor: a.verificationSent ? "green" : "black",
-                }}
-                title={a.verificationSent ? "Verification sent" : "Not sent"}
-              />
-            </td>
-            <td>
-              {a.status !== "approved" && (
-                <button onClick={() => handleUpdateStatus(a.id, "approved")}>
-                  Approve
-                </button>
-              )}
-              {a.status !== "rejected" && (
-                <button onClick={() => handleUpdateStatus(a.id, "rejected")}>
-                  Reject
-                </button>
-              )}
-            </td>
+           <td>
+  {a.email_sent ? (
+    <span
+      style={{
+        display: "inline-block",
+        width: "12px",
+        height: "12px",
+        borderRadius: "50%",
+        backgroundColor: "green",
+      }}
+      title="User sent email"
+    />
+  ) : (
+    <span
+      style={{
+        display: "inline-block",
+        width: "12px",
+        height: "12px",
+        borderRadius: "50%",
+        backgroundColor: "black",
+      }}
+      title="User has not sent email"
+    />
+  )}
+</td>
+<td>
+ <button
+  onClick={() => {
+    console.log("Approve button clicked for applicant:", a.id);
+    handleUpdateStatus(a.id, "approved");
+  }}
+  disabled={!a.email_sent}
+>
+  Approve
+</button>
+
+<button
+  onClick={() => {
+    console.log("Reject button clicked for applicant:", a.id);
+    handleUpdateStatus(a.id, "rejected");
+  }}
+  disabled={!a.email_sent}
+>
+  Reject
+</button>
+
+</td>
+
           </tr>
         ))}
       </tbody>
