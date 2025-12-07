@@ -8,12 +8,14 @@
 }
 
 .stat-card {
-  background-color: #f3f4f6;
+  /* Updated card background to a dark color for contrast */
+  background-color: #1f2937; 
   border-radius: 10px;
   padding: 2rem;
   min-width: 180px;
   text-align: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  /* Adjusted shadow for a dark background */
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
   transition: transform 0.2s ease;
 }
 
@@ -24,14 +26,17 @@
 .stat-card h2 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
-  color: #111827;
+  /* Updated heading color to white for readability */
+  color: #ffffff; 
 }
 
 .stat-card p {
   font-size: 1rem;
-  color: #6b7280;
+  /* Updated paragraph color to a lighter gray */
+  color: #9ca3af; 
 }
 
+/* Border colors remain the same for distinction */
 .stat-card.users {
   border-top: 4px solid #3b82f6;
 }
